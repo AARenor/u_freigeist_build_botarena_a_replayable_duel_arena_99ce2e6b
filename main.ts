@@ -17,5 +17,6 @@ const caps: DossierCaps = {
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
-writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-console.log('BotArena dossier written to ' + join(out, 'dossier.json'));
+const dossier = buildDossier(out, caps);
+writeFileSync(join(out, 'dossier.json'), dossier);
+console.log('BotArena dossier written to ' + join(out, 'dossier.json') + ' (' + dossier.byteLength + ' bytes)');
