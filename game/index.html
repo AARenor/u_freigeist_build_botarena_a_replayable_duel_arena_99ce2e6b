@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>BotArena — Sealed-bid duel league</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" data-tab="arena" aria-label="Open BotArena live duel">
+        <span class="brand-mark">BA</span>
+        <span><strong>BotArena</strong><small>SEALED-BID DELIVERY LEAGUE</small></span>
+      </button>
+      <nav class="nav" aria-label="Arena sections">
+        <button class="nav-button active" data-tab="arena">Live arena</button>
+        <button class="nav-button" data-tab="replay">Replay</button>
+        <button class="nav-button" data-tab="leaderboard">Leaderboard</button>
+        <button class="nav-button" data-tab="versions">Versions</button>
+        <button class="nav-button" data-tab="developer">Developer</button>
+      </nav>
+      <span class="engine-badge"><i></i> LOCAL ENGINE</span>
+    </header>
+    <main id="view" tabindex="-1"></main>
+    <footer class="footer"><span>30 orders × 2 seat-swapped legs · 24 capacity per leg · cost 3 / unit</span><span id="footer-status">READY</span></footer>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
