@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/AARenor/u_freigeist_build_botarena_a_replayable_duel_arena_99ce2e6b/rank.svg)](https://make.fun/bounty/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b)
 [![reward](https://make.fun/badge/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/AARenor/u_freigeist_build_botarena_a_replayable_duel_arena_99ce2e6b/reward.svg)](https://make.fun/bounty/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b?utm_source=github&utm_medium=readme&utm_campaign=u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b)
 
-BotArena is an offline sealed-bid strategy league with five deterministic bots, 30-order double-leg duels, frame-stepped replays, a round-robin leaderboard, and controlled version comparisons. It was built as plain JavaScript modules with a shared canonical-log engine and real browser captures generated from the same app.
+BotArena is an offline sealed-bid strategy league with five deterministic bots, 30-order double-leg duels, frame-stepped replays, a round-robin leaderboard, and controlled version comparisons, its live arena showing the full duel rules on screen and its replay screen the seed and duel-log hash in large type. It was built as plain JavaScript modules with a shared canonical-log engine and real browser captures generated from the same app.
 
 ## Run it
 
