@@ -140,7 +140,8 @@ export function runLeaderboard(seed) {
   const standings = new Map(BOT_REGISTRY.map((bot) => [bot.id, emptyStanding(bot.id)]));
   const duels = [];
   for (let a = 0; a < BOT_REGISTRY.length; a++) {
-    for (let b = a + 1; b < BOT_REGISTRY.length; b++) {
+    for (let b = 0; b < BOT_REGISTRY.length; b++) {
+      if (a === b) continue;
       const log = playDuel(BOT_REGISTRY[a].id, BOT_REGISTRY[b].id, seed);
       duels.push(log);
       addResult(standings.get(log.bots[0]), log, 0);

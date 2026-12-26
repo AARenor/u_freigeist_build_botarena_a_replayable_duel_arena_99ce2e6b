@@ -155,8 +155,8 @@ function getBoard() {
 
 function renderLeaderboard() {
   const board = getBoard();
-  const meta = '<span class="pill">SEED <strong>' + esc(state.seed) + '</strong></span><span class="pill">10 DUELS · 600 RESOLUTIONS</span>';
-  let html = head('League // round robin', 'Five bots. No hidden fixtures.', 'Every pairing plays the same 30 orders twice with seats swapped. Ranking: league points, then average score.', meta);
+  const meta = '<span class="pill">SEED <strong>' + esc(state.seed) + '</strong></span><span class="pill">' + board.duels.length + ' DUELS · ' + board.duels.length * 60 + ' RESOLUTIONS</span>';
+  let html = head('League // round robin', 'Five bots. No hidden fixtures.', 'Every ordered pairing plays the same 30 orders twice with seats swapped, so each pair meets in both seat orders. Ranking: league points, then average score.', meta);
   html += '<div class="toolbar">' + seedField() + '<button class="btn primary" data-action="reseed">Run league</button><span class="toolbar-spacer"></span><span class="pill">3 PTS WIN · 1 PT DRAW</span></div>';
   html += '<div class="podium">' + board.rows.slice(0, 3).map((row, index) => {
     const bot = getBot(row.id);
@@ -165,7 +165,7 @@ function renderLeaderboard() {
   html += '<div class="league-layout"><div class="table-wrap"><table><thead><tr><th>Rank</th><th>Bot</th><th class="num">W</th><th class="num">D</th><th class="num">L</th><th class="num">League pts</th><th class="num">Avg score</th><th class="num">Total pts</th></tr></thead><tbody>' + board.rows.map((row, index) => {
     const bot = getBot(row.id);
     return '<tr><td class="num">0' + (index + 1) + '</td><td><span class="bot-dot" style="--bot:' + bot.color + ';display:inline-block;margin-right:7px"></span><strong>' + esc(bot.name) + '</strong> <span class="muted">v' + esc(bot.version) + '</span></td><td class="num">' + row.wins + '</td><td class="num">' + row.draws + '</td><td class="num">' + row.losses + '</td><td class="num positive"><strong>' + row.points + '</strong></td><td class="num">' + fixed(row.average) + '</td><td class="num">' + row.scoreSum + '</td></tr>';
-  }).join('') + '</tbody></table></div><aside class="panel rule-card"><h3>League protocol</h3><p><strong>10 pairings · both seat orders included.</strong> Each duel resets both bots to 24 capacity for each leg; scores accumulate across both legs.</p><p>A valid bid is an integer above 3 × order size, at or below the ceiling, with enough capacity. Equal valid bids go to seat 0.</p><p>If neither bid is valid, the order goes to nobody. No capacity is spent and no points are scored.</p><div class="formula">league points = 3 × wins + draws<br>average score = total duel points / 4 duels<br>tie priority = ' + esc(TIE_RULE) + '</div></aside></div>';
+  }).join('') + '</tbody></table></div><aside class="panel rule-card"><h3>League protocol</h3><p><strong>' + board.duels.length + ' duels · every pair in both seat orders.</strong> Each duel resets both bots to 24 capacity for each leg; scores accumulate across both legs.</p><p>A valid bid is an integer above 3 × order size, at or below the ceiling, with enough capacity. Equal valid bids go to seat 0.</p><p>If neither bid is valid, the order goes to nobody. No capacity is spent and no points are scored.</p><div class="formula">league points = 3 × wins + draws<br>average score = total duel points / ' + (board.rows[0] ? board.rows[0].duels : 0) + ' duels<br>tie priority = ' + esc(TIE_RULE) + '</div></aside></div>';
   return html;
 }
 
