@@ -61,6 +61,10 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.1px; }
 .bot-numbers { display: flex; align-items: end; gap: 22px; margin-top: 8px; }
 .score { font: 800 29px/1 ui-monospace, monospace; color: var(--bot); }
 .score small, .capacity-number small { display: block; margin-bottom: 4px; color: var(--muted); font: 8px ui-monospace, monospace; letter-spacing: 1px; text-transform: uppercase; }
+.hash-grid { display: grid; grid-template-columns: minmax(220px, 1fr) 2fr; gap: 12px; margin: 12px 0 4px; }
+.hash-card { padding: 10px 16px; border: 1px solid var(--line); border-radius: 6px; background: #0d151f; }
+.hash-card label { display: block; margin-bottom: 4px; color: var(--muted); font: 10px ui-monospace, monospace; letter-spacing: 1.5px; }
+.hash-value { color: var(--lime); font: 700 48px/1.05 ui-monospace, monospace; letter-spacing: 1px; word-break: break-all; }
 .capacity-number { font: 700 17px/1 ui-monospace, monospace; }
 .capacity-track { flex: 1; height: 5px; margin-bottom: 4px; overflow: hidden; border-radius: 4px; background: #26333e; }
 .capacity-fill { height: 100%; background: var(--bot); }
