@@ -1,4 +1,4 @@
-// Node 22 program/v1 entrypoint: copy the static app and real captures, then build the dossier.
+// Node 22 program/v1 publisher for the offline BotArena static app.
 import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,6 +14,7 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 
+mkdirSync(out, { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });

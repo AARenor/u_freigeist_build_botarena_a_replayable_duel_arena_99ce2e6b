@@ -1,0 +1,71 @@
+/* BotArena impact layer: local styles only, no fonts or network assets. */
+:root {
+  --bg: #071019; --panel: #0e1b27; --panel2: #122534; --line: #294254;
+  --text: #f1f7f8; --muted: #91a8b7; --lime: #c4f55a; --cyan: #62dcff;
+}
+body {
+  background:
+    linear-gradient(rgba(98,220,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(98,220,255,.025) 1px, transparent 1px),
+    radial-gradient(ellipse at 78% -10%, #173b50 0, transparent 42%),
+    radial-gradient(ellipse at 0% 100%, #1d351d 0, transparent 38%), var(--bg);
+  background-size: 32px 32px, 32px 32px, auto, auto, auto;
+}
+.topbar { height: 74px; flex-basis: 74px; background: rgba(7,16,25,.94); box-shadow: 0 8px 30px rgba(0,0,0,.18); }
+.brand-mark { width: 42px; height: 42px; font-size: 17px; box-shadow: 0 0 24px rgba(196,245,90,.18); }
+.brand strong { font-size: 22px; }
+.nav-button { font-size: 14px; }
+#view { padding-top: 22px; }
+.view-head { min-height: 70px; margin-bottom: 14px; }
+h1 { font-size: 34px; letter-spacing: -1.2px; }
+.subtitle { font-size: 13px; line-height: 1.4; }
+.eyebrow { font-size: 11px; }
+.panel, .podium-card, .summary-card { box-shadow: 0 10px 26px rgba(0,0,0,.13); }
+.panel-head h3 { color: #d7e6ec; }
+.rules-strip { border: 1px solid #2b4657; background: rgba(12,27,38,.88); }
+.rule-num { color: var(--lime); }
+.toolbar { padding: 10px; border: 1px solid #263e50; background: rgba(12,25,35,.9); border-radius: 6px; }
+.btn { min-height: 34px; }
+.btn.primary { box-shadow: 0 0 18px rgba(196,245,90,.12); }
+.score-grid { margin-top: 12px; }
+.bot-card { background: linear-gradient(135deg, rgba(18,37,52,.98), rgba(10,22,31,.98)); }
+.bot-name { font-size: 16px; }
+.score { font-size: 28px; }
+.capacity-number { font-size: 20px; }
+.order-num { font-size: 42px; }
+.bid-value { font-size: 30px; }
+.popup { animation: impact-pop .36s ease-out both; }
+.impact-banner {
+  display: grid; grid-template-columns: minmax(0, 1.45fr) 142px minmax(210px, .75fr) auto;
+  align-items: center; gap: 16px; margin-top: 12px; padding: 12px 16px;
+  border: 1px solid #36566a; border-left: 4px solid var(--cyan); border-radius: 6px;
+  background: linear-gradient(100deg, rgba(18,43,57,.98), rgba(10,24,34,.98));
+  animation: impact-in .28s ease-out both;
+}
+.impact-banner.final { border-color: #78974a; border-left-color: var(--lime); background: linear-gradient(100deg, rgba(35,57,31,.98), rgba(12,29,31,.98)); }
+.impact-copy { min-width: 0; }
+.impact-copy strong { display: block; overflow: hidden; margin-top: 4px; color: #e7f2f4; font-size: 13px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.impact-kicker { color: var(--cyan); font: 10px ui-monospace, monospace; letter-spacing: 1.4px; }
+.final .impact-kicker { color: var(--lime); }
+.impact-number { color: var(--lime); font: 900 30px ui-monospace, monospace; text-align: center; text-shadow: 0 0 20px rgba(196,245,90,.22); }
+.impact-meta { display: flex; flex-direction: column; gap: 3px; }
+.impact-meta span, .impact-meta small { color: var(--muted); font: 9px ui-monospace, monospace; text-transform: uppercase; }
+.impact-meta strong { color: #e8f5f7; font: 18px ui-monospace, monospace; }
+.impact-meta small { text-transform: none; }
+.developer-strip {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; margin-top: 12px; padding: 11px 14px;
+  border: 1px solid #315166; border-radius: 5px; background: #0b1b27; color: #a9c3cf; font: 11px ui-monospace, monospace;
+}
+.developer-strip > strong { color: var(--lime); letter-spacing: 1.2px; }
+.developer-strip code { color: var(--cyan); font: inherit; }
+.timeline { margin-top: 12px; }
+@keyframes impact-in { from { opacity: .25; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes impact-pop { from { opacity: .2; transform: scale(.82); } to { opacity: 1; transform: scale(1); } }
+@media (max-width: 1150px) {
+  .impact-banner { grid-template-columns: 1fr 110px 1fr; }
+  .impact-banner .btn { display: none; }
+  .impact-copy strong { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .impact-banner, .popup { animation: none; }
+}

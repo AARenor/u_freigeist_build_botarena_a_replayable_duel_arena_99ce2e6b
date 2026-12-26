@@ -95,6 +95,7 @@ function renderArena() {
     '<button class="btn primary" data-action="toggle-play">' + (state.playing ? 'Pause' : (final ? 'Run again' : 'Play · 700 ms')) + '</button>' +
     '<button class="btn" data-action="step-forward"' + (final ? ' disabled' : '') + '>Step →</button>' +
     '<button class="btn cyan" data-action="open-replay">Replay</button></div>';
+  html += arenaStatus(log, latest, final);
   html += '<div class="score-grid">' + scoreCard(log, 0, latest, wins) + '<div class="versus">VS</div>' + scoreCard(log, 1, latest, wins) + '</div>';
   html += '<div class="arena-grid"><section class="panel order-panel"><div class="panel-head"><h3>' + (final ? 'Duel complete' : 'Order resolution') + '</h3><span>LEG ' + display.leg + ' / 2 · ' + (resolved ? 'RESOLVED' : 'BIDS SEALED') + '</span></div><div class="order-body">' +
     '<div class="order-title"><span class="order-num">#' + pad(display.order) + '</span><div class="order-facts"><span class="fact">SIZE <strong>' + display.size + '</strong></span><span class="fact">CEILING <strong>' + display.ceiling + '</strong></span><span class="fact">COST <strong>' + display.cost + '</strong></span><span class="fact">ORDERS LEFT <strong>' + (ORDER_COUNT - display.order + 1) + '</strong></span></div>' +
@@ -104,6 +105,25 @@ function renderArena() {
     '<section class="panel tape-panel"><div class="panel-head"><h3>Decision tape</h3><span>NEWEST FIRST</span></div><div class="tape-list">' + tapeRows(log) + '</div></section></div>';
   html += timeline(log);
   return html;
+}
+
+function arenaStatus(log, latest, final) {
+  const leg = latest ? latest.leg : 1;
+  const legTotals = [0, 0];
+  log.events.slice(0, state.cursor).filter((event) => event.leg === leg).forEach((event) => {
+    if (event.winnerBot !== null) legTotals[event.winnerBot] += event.profit;
+  });
+  const impact = latest ? (latest.winnerBot === null ? 'NO AWARD' : '+' + latest.profit + ' PTS') : 'BIDS SEALED';
+  const headline = final ? finalText(log) : (latest ? latest.reason : 'Both bots are choosing from the same public order.');
+  return '<section class="impact-banner' + (final ? ' final' : '') + '">' +
+    '<div class="impact-copy"><span class="impact-kicker">' + (final ? 'WIN STATE · DUEL COMPLETE' : 'LIVE BID IMPACT · LEG ' + leg) + '</span><strong>' + esc(headline) + '</strong></div>' +
+    '<div class="impact-number">' + esc(impact) + '</div>' +
+    '<div class="impact-meta"><span>LEG ' + leg + ' SCORE</span><strong>' + legTotals[0] + ' – ' + legTotals[1] + ' PTS</strong><small>' + (final ? 'Open the replay to audit all 60 resolutions.' : 'Next resolution in 700 ms · margin = bid − cost') + '</small></div>' +
+    (final ? '<button class="btn primary" data-action="open-replay">Inspect replay →</button>' : '') + '</section>';
+}
+
+function developerStrip() {
+  return '<div class="developer-strip"><strong>DEVELOPER API</strong><span><code>decide(visibleState)</code> → integer bid or <code>null</code></span><span><code>exportDuelLog(log)</code> / <code>importDuelLog(json)</code></span><span>deterministic · offline · hash-verified</span></div>';
 }
 
 function finalText(log) {
@@ -125,6 +145,7 @@ function renderReplay() {
   const meta = '<span class="pill lime">FINISHED DUEL · ' + esc(log.bots.map((id) => getBot(id).name).join(' vs ')) + '</span>';
   let html = head('Replay // decision inspector', 'Rewind the loss. Audit every bid.', 'The full log is deterministic; step through all 60 resolutions and see exactly why each order was awarded.', meta);
   html += '<div class="hash-grid"><div class="hash-card"><label>REPRODUCE WITH SEED</label><div class="hash-value">' + esc(log.seed) + '</div></div><div class="hash-card"><label>DUEL-LOG HASH · FNV-1A</label><div class="hash-value">' + esc(log.hash) + '</div></div></div>';
+  html += developerStrip();
   html += '<div class="toolbar"><button class="btn" data-action="step-back"' + (state.cursor === 0 ? ' disabled' : '') + '>← Previous</button><button class="btn primary" data-action="step-forward"' + (state.cursor >= 60 ? ' disabled' : '') + '>Next →</button>' +
     '<button class="btn" data-action="replay-start">Start</button><button class="btn" data-action="replay-end">Final order</button><span class="toolbar-spacer"></span><span class="pill">STEP <strong>' + state.cursor + ' / 60</strong></span><button class="btn cyan" data-action="load-replay-arena">Open in arena</button><button class="btn" data-action="export-log">Export JSON</button></div>';
   html += '<input class="range" id="replay-range" type="range" min="0" max="60" value="' + state.cursor + '" aria-label="Replay step">';
@@ -223,6 +244,8 @@ function render() {
   else if (state.tab === 'versions') view.innerHTML = renderVersions();
   else view.innerHTML = renderDeveloper();
   footerStatus.textContent = state.tab.toUpperCase() + ' · SEED ' + state.seed + ' · STEP ' + state.cursor + '/60';
+  window.__shotReady = true;
+  document.body.dataset.view = state.tab;
 }
 
 function switchTab(tab) {
@@ -329,7 +352,8 @@ document.addEventListener('input', (event) => {
 
 document.addEventListener('keydown', (event) => {
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName)) return;
-  if (event.code === 'Space') { event.preventDefault(); togglePlay(); }
+  if (event.code === 'Space' || event.code === 'Enter') { event.preventDefault(); togglePlay(); }
+  else if (event.key.toLowerCase() === 'e') { event.preventDefault(); const log = state.replayLog || state.duel; state.ioText = exportDuelLog(log); state.ioStatus = 'Exported seed ' + log.seed + ' · hash ' + log.hash; state.tab = 'developer'; render(); }
   else if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
   else if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
   else if (event.key.toLowerCase() === 'r') switchTab('replay');
@@ -339,12 +363,15 @@ document.addEventListener('keydown', (event) => {
 function init() {
   newDuel();
   const shot = params.get('shot');
+  window.__shotReady = false;
   if (shot === 'leaderboard') state.tab = 'leaderboard';
   else if (shot === 'comparison' || shot === 'versions') state.tab = 'versions';
   else if (shot === 'developer') state.tab = 'developer';
-  else if (shot === 'end' || shot === 'replay') { state.tab = 'replay'; state.replayLog = state.duel; state.cursor = shot === 'end' ? 60 : 37; }
-  else { state.tab = 'arena'; state.cursor = shot === 'play' ? 20 : (shot === 'start' ? 12 : 0); }
+  else if (shot === 'end' || shot === 'replay') { state.tab = 'replay'; state.replayLog = state.duel; state.cursor = shot === 'end' ? 60 : 56; }
+  else { state.tab = 'arena'; state.cursor = shot === 'play' ? 26 : (shot === 'start' ? 12 : 0); }
   render();
 }
 
+// A small read-only handle makes the deterministic engine easy to exercise from DevTools.
+window.__botarena = Object.freeze({ playDuel, exportDuelLog, importDuelLog, runLeaderboard, compareVersions });
 init();
